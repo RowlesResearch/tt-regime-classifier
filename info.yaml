@@ -48,7 +48,7 @@ pinout:
   uio[2]: "K2 (k=1..7; 0 treated as 1)"
   uio[3]: ""
   uio[4]: ""
-  uio[5]: ""
+  uio[5]: "LOAD_PERSIST (strobe: latch ui as N-consecutive requirement)"
   uio[6]: "LOAD_HYST (strobe: latch ui as hysteresis)"
   uio[7]: "LOAD_THRESH (strobe: latch ui as threshold)"
 

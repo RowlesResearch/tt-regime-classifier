@@ -8,3 +8,13 @@
 - Design decision: saturating EMA view + 9-bit comparison margins so threshold+hyst>255 and threshold<hyst cannot overflow/trap.
 - Hours: ~1.5. Dollars: $0 (H1 purchase pending, owner).
 - BLOCKED ON: H1 (purchase), repo creation + H3 (owner), then template-green gate before any original RTL goes in.
+
+## 2026-08-01 — session 2 (repo live, gate passed, v1.1)
+- Account saga resolved (new GitHub account, renamed RowlesResearch pre-creation so no legacy name reaches the datasheet). gh installed from release zip (winget absent); device-flow auth.
+- Repo created FROM template via API (not fork) — Actions auto-enabled; Pages set to workflow via API. H2/H3 required zero clicks.
+- Template gate: metadata-only commit → full LibreLane GDS build GREEN in 7m49s on the unmodified example. Toolchain proven before any original RTL (spec Phase A gate).
+- v1.0 design push: docs green; test + GL FAILED — two real findings:
+  - **Dead end #2:** testbench read uo_out exactly at the rising edge and raced the flip-flop updates (DUT showed pre-edge values identically at RTL and GL — the tell that it wasn't a logic bug). Fix: settle 1 us past the edge before reading.
+  - **Dead end #3:** reference model decided the regime on the post-update average; the RTL decides on the pre-update average with both updates landing on the same edge. Rewrote the model to the RTL's exact same-edge semantics.
+- v1.1: added the persistence counter (N-consecutive confirmation, uio[5] strobe, default 1 = v1.0-compatible) + two new cocotb tests. The "sustained N periods" rule is the desk's own confirmation discipline in an 8-bit counter.
+- Hours: ~2. Dollars: $0 (tile purchase pending, owner).

@@ -25,11 +25,18 @@
  * shuttle template before integration; do not rename template ports):
  *   ui_in[7:0]  : data sample, OR config value when a load strobe is high
  *   uio_in[2:0] : smoothing constant k (shift amount, 1..7; 0 -> 1)
+ *   uio_in[5]   : load PERSISTENCE register from ui_in (strobe, level)
  *   uio_in[6]   : load HYSTERESIS register from ui_in (strobe, level)
  *   uio_in[7]   : load THRESHOLD register from ui_in (strobe, level)
  *   uo_out[7]   : THE OUTPUT — regime bit (1 = in regime)
  *   uo_out[6:0] : current EMA value, top 7 bits (observability)
  *   uio_oe      : all uio pins driven as inputs (oe = 0)
+ *
+ * PERSISTENCE (the "sustained N periods" rule): the regime bit flips only
+ * after the average has been beyond the line for N consecutive samples
+ * (N programmable, default 1 = flip immediately). One noisy print never
+ * changes the call — the same confirmation discipline used for regime
+ * gates on the author's desk, in a counter.
  */
 
 `default_nettype none
@@ -48,6 +55,8 @@ module tt_um_rowles_regime (
   // ── configuration registers ────────────────────────────────────────────
   reg [7:0] threshold;   // regime line, in the same units as the input
   reg [7:0] hyst;        // half-width of the no-flicker band
+  reg [7:0] persist_n;   // consecutive samples required before a flip
+  reg [7:0] run_cnt;     // how many qualifying samples in a row so far
 
   // ── the accumulator ────────────────────────────────────────────────────
   // acc holds the EMA scaled up by 2^k so the fractional part is retained
@@ -70,10 +79,16 @@ module tt_um_rowles_regime (
   wire [8:0] lower = {1'b0, threshold} - {1'b0, hyst};  // 9-bit: no underflow trap
   wire       lower_ok = threshold >= hyst;               // clamp at zero
 
+  // does the CURRENT average qualify toward a flip, in each direction?
+  wire want_on  = !regime && ({1'b0, ema} > upper);
+  wire want_off =  regime && (lower_ok ? ({1'b0, ema} < lower) : (ema == 8'd0));
+
   always @(posedge clk) begin
     if (!rst_n) begin
       threshold <= 8'd128;   // sensible mid-scale defaults out of reset
       hyst      <= 8'd8;
+      persist_n <= 8'd1;     // default 1 = flip immediately (v1.0 behavior)
+      run_cnt   <= 8'd0;
       acc       <= 16'd0;
       regime    <= 1'b0;
     end else if (ena) begin
@@ -81,13 +96,24 @@ module tt_um_rowles_regime (
         threshold <= ui_in;                 // config write: threshold
       end else if (uio_in[6]) begin
         hyst <= ui_in;                      // config write: hysteresis
+      end else if (uio_in[5]) begin
+        persist_n <= (ui_in == 8'd0) ? 8'd1 : ui_in;  // 0 means 1
+        run_cnt   <= 8'd0;
       end else begin
-        // normal operation: one sample per clock
+        // normal operation: one sample per clock. The regime decision uses
+        // the average as it stood BEFORE this sample (both updates land on
+        // the same clock edge) — the reference model mirrors this exactly.
         acc <= acc_next[16] ? 16'hFFFF : acc_next[15:0];  // saturate up
-        if (!regime && ({1'b0, ema} > upper))
-          regime <= 1'b1;
-        else if (regime && (lower_ok ? ({1'b0, ema} < lower) : (ema == 8'd0)))
-          regime <= 1'b0;
+        if (want_on || want_off) begin
+          if (run_cnt + 8'd1 >= persist_n) begin
+            regime  <= want_on;             // N consecutive: make the call
+            run_cnt <= 8'd0;
+          end else begin
+            run_cnt <= run_cnt + 8'd1;      // qualifying, keep counting
+          end
+        end else begin
+          run_cnt <= 8'd0;                  // streak broken: start over
+        end
       end
     end
   end
