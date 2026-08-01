@@ -1,0 +1,14 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1785604087" />
+    <testcase name="test_reset" classname="test" file="/home/runner/work/tt-regime-classifier/tt-regime-classifier/test/test.py" lineno="52" time="0.017130136489868164" sim_time_ns="100000.0" ratio_time="5837665.10320255" />
+    <testcase name="test_ema_convergence" classname="test" file="/home/runner/work/tt-regime-classifier/tt-regime-classifier/test/test.py" lineno="59" time="0.03669857978820801" sim_time_ns="8121000.0" ratio_time="221289217.3720968" />
+    <testcase name="test_threshold_crossing_both_directions" classname="test" file="/home/runner/work/tt-regime-classifier/tt-regime-classifier/test/test.py" lineno="67" time="0.05475807189941406" sim_time_ns="12161000.0" ratio_time="222085978.89163676" />
+    <testcase name="test_hysteresis_no_flicker" classname="test" file="/home/runner/work/tt-regime-classifier/tt-regime-classifier/test/test.py" lineno="81" time="0.05398678779602051" sim_time_ns="10161000.0" ratio_time="188212716.7556539" />
+    <testcase name="test_saturation_extremes" classname="test" file="/home/runner/work/tt-regime-classifier/tt-regime-classifier/test/test.py" lineno="95" time="0.10373210906982422" sim_time_ns="24121000.0" ratio_time="232531664.65326235" />
+    <testcase name="test_all_smoothing_constants" classname="test" file="/home/runner/work/tt-regime-classifier/tt-regime-classifier/test/test.py" lineno="105" time="0.16585588455200195" sim_time_ns="20160999.999999993" ratio_time="121557339.09868464" />
+    <testcase name="test_persistence_requires_n_consecutive" classname="test" file="/home/runner/work/tt-regime-classifier/tt-regime-classifier/test/test.py" lineno="113" time="0.06389236450195312" sim_time_ns="11201000.0" ratio_time="175310462.9530121" />
+    <testcase name="test_persistence_default_is_immediate" classname="test" file="/home/runner/work/tt-regime-classifier/tt-regime-classifier/test/test.py" lineno="135" time="0.02758026123046875" sim_time_ns="6161000.0" ratio_time="223384396.12724757" />
+    <testcase name="test_random_soak" classname="test" file="/home/runner/work/tt-regime-classifier/tt-regime-classifier/test/test.py" lineno="146" time="0.2530863285064697" sim_time_ns="20121000.0" ratio_time="79502516.4683506" />
+  </testsuite>
+</testsuites>

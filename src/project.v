@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Shaun Rowles
+ * Copyright (c) 2026 Shaun M. Rowles
  * SPDX-License-Identifier: Apache-2.0
  *
  * tt_um_rowles_regime — a single-bit macro regime classifier in silicon.
