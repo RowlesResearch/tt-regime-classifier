@@ -25,7 +25,3 @@
 - Purchase: 2 tiles + 2 demo boards (owner, receipts to CPA/OBA file).
 - Chips expected ~2027-03-27; delivery est. ~2027-05-12. Shipping-address email watch armed (HUGINN LANE_GH).
 
-## 2026-08-01 — SUBMITTED
-- Shuttle TTSKY26c (SKY130). Submission created by owner; confirmation received 18:11 ("The Fed Model (F1/F2)").
-- Submitted repo state: commit cd6fb93. 494 cells, ~13% utilization.
-- Two decades after the rule was written, it has a tape-out date.
