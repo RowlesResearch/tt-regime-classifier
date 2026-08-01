@@ -18,3 +18,9 @@
   - **Dead end #3:** reference model decided the regime on the post-update average; the RTL decides on the pre-update average with both updates landing on the same edge. Rewrote the model to the RTL's exact same-edge semantics.
 - v1.1: added the persistence counter (N-consecutive confirmation, uio[5] strobe, default 1 = v1.0-compatible) + two new cocotb tests. The "sustained N periods" rule is the desk's own confirmation discipline in an 8-bit counter.
 - Hours: ~2. Dollars: $0 (tile purchase pending, owner).
+
+## 2026-08-01 — SUBMITTED
+- Shuttle TTSKY26c (SKY130). Submission created in the Tiny Tapeout app by owner; confirmation email received at 18:10 UTC-5 ("Your project submission to Tiny Tapeout SKY 26c: Single-Bit Macro Regime Classifier").
+- Submitted repo state: commit 289c4c9 (v1.1 + byline + artifact cleanup). 777 cells, 37% utilization.
+- Purchase: 2 tiles + 2 demo boards (owner, receipts to CPA/OBA file).
+- Chips expected ~2027-03-27; delivery est. ~2027-05-12. Shipping-address email watch armed (HUGINN LANE_GH).
